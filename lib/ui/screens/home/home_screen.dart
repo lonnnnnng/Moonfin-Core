@@ -76,6 +76,7 @@ import '../../../data/viewmodels/media_bar_view_model.dart';
 import '../../widgets/grid_button_card.dart';
 import '../../widgets/info_area.dart';
 import '../../widgets/left_sidebar.dart';
+import '../../widgets/library_card_art.dart';
 import '../../widgets/library_row.dart';
 import '../../widgets/media_bar.dart';
 import '../../widgets/mediabar/banner_media_bar.dart';
@@ -6567,6 +6568,35 @@ class HomeRowListState extends State<HomeRowList>
             width = image.width;
             imageUrl = image.url;
           }
+          // A My Media card with no poster of its own shows the library's
+          // wide art.
+          final libraryArt =
+              row.rowType == HomeRowType.libraryTiles &&
+                  (isRowsV2 && !isModernMyMediaStatic
+                          ? v2PosterUrl
+                          : imageUrl) ==
+                      null
+              ? LibraryCardArt(
+                  item: item,
+                  imageUrl:
+                      resolvePrimaryImageUrl(
+                        item,
+                        imageApi,
+                        maxWidth: artworkRequestWidth(
+                          width / ar * 16 / 9,
+                          requestScale,
+                          ArtworkShape.landscape,
+                        ),
+                      ) ??
+                      _resolveV2FocusedImageUrl(
+                        item,
+                        imageApi,
+                        width / ar,
+                        false,
+                        requestScale,
+                      ),
+                )
+              : null;
 
           final canPreview = _supportsPreview(
             item,
@@ -6751,6 +6781,7 @@ class HomeRowListState extends State<HomeRowList>
                     subtitle: cardSubtitle,
                     subtitleWidget: cardSubtitleWidget,
                     imageUrl: imageUrl,
+                    art: libraryArt,
                     width: width,
                     aspectRatio: ar,
                     // Safe to compare doubles here, since ar is assigned

@@ -116,6 +116,9 @@ class MediaCard extends StatefulWidget {
   /// Up to two lines under the subtitle, such as an episode's overview.
   final String? description;
   final String? imageUrl;
+
+  /// Drawn in place of [imageUrl], for a card that paints its own artwork.
+  final Widget? art;
   final double width;
   final double aspectRatio;
   final VoidCallback? onTap;
@@ -206,6 +209,7 @@ class MediaCard extends StatefulWidget {
     this.subtitleWidget,
     this.description,
     this.imageUrl,
+    this.art,
     this.width = 150,
     this.aspectRatio = 2 / 3,
     this.onTap,
@@ -502,6 +506,7 @@ class _MediaCardState extends State<MediaCard> with FocusStateMixin {
                         : Alignment.center,
                     child: _CardImage(
                       imageUrl: widget.imageUrl,
+                      art: widget.art,
                       title: widget.title,
                       aspectRatio: widget.aspectRatio,
                       isFavorite: widget.isFavorite,
@@ -785,6 +790,7 @@ class _TvFocusParallaxState extends State<_TvFocusParallax>
 
 class _CardImage extends StatelessWidget {
   final String? imageUrl;
+  final Widget? art;
   final String? title;
   final double aspectRatio;
   final bool isFavorite;
@@ -813,6 +819,7 @@ class _CardImage extends StatelessWidget {
 
   const _CardImage({
     this.imageUrl,
+    this.art,
     this.title,
     required this.aspectRatio,
     required this.isFavorite,
@@ -911,7 +918,7 @@ class _CardImage extends StatelessWidget {
                   padding: (itemType == 'Network' || itemType == 'Studio')
                       ? const EdgeInsets.all(8.0)
                       : EdgeInsets.zero,
-                  child: imageUrl != null
+                  child: art ?? (imageUrl != null
                       ? Stack(
                           fit: StackFit.expand,
                           children: [
@@ -974,7 +981,7 @@ class _CardImage extends StatelessWidget {
                             ],
                           ],
                         )
-                      : _PlaceholderIcon(itemType: itemType, title: title),
+                      : _PlaceholderIcon(itemType: itemType, title: title)),
                 ),
                 if (isFavorite ||
                     _showSeerrMediaTypeBadge ||
