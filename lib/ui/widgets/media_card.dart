@@ -1054,7 +1054,7 @@ class _CardImage extends StatelessWidget {
                     right: 6,
                     child: _buildWatchedIndicator(),
                   ),
-                if (playedPercentage != null && playedPercentage! > 0)
+                if (showsProgressBar(playedPercentage))
                   Positioned(
                     left: 6,
                     right: 6,
@@ -1083,9 +1083,7 @@ class _CardImage extends StatelessWidget {
                       top:
                           bannerInset +
                           (showSeerrDot || _showWatchedIndicator ? 34 : 6),
-                      bottom: playedPercentage != null && playedPercentage! > 0
-                          ? 18
-                          : 6,
+                      bottom: showsProgressBar(playedPercentage) ? 18 : 6,
                     ),
                   ),
                 ...imageOverlays,
