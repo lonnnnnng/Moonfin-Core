@@ -3303,7 +3303,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get bitRateResolutionBehavior =>
-      'Bitų sparta, skiriamoji geba, elgesys';
+      'Bitų sparta, skiriamoji geba, elgsena';
 
   @override
   String get languageSizeAppearance => 'Kalba, dydis, išvaizda';
@@ -3557,7 +3557,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get seasonalHalloween => 'Helovinas';
 
   @override
-  String get seasonalDensity => 'Density';
+  String get seasonalDensity => 'Tankis';
 
   @override
   String get seasonalDensityLight => 'Light';
@@ -3587,7 +3587,7 @@ class AppLocalizationsLt extends AppLocalizations {
       'Show a row of holiday movies from your library, with Seerr suggestions when available.';
 
   @override
-  String get seasonalRowSubtitle => 'Seasonal';
+  String get seasonalRowSubtitle => 'Sezoninis';
 
   @override
   String get seasonalRowCountry => 'Šalis';
@@ -4141,7 +4141,7 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get calendarReleaseCinema => 'Cinema';
+  String get calendarReleaseCinema => 'Kinas';
 
   @override
   String get calendarReleaseDigital => 'Skaitmeninis';
@@ -5034,10 +5034,10 @@ class AppLocalizationsLt extends AppLocalizations {
   String get navbarColor => 'Navigacijos juostos spalva';
 
   @override
-  String get mediaBarOverlayColor => 'Overlay Color';
+  String get mediaBarOverlayColor => 'Sluoksnio spalva';
 
   @override
-  String get mediaBarOverlayOpacity => 'Overlay Opacity';
+  String get mediaBarOverlayOpacity => 'Sluoksnio skaidrumas';
 
   @override
   String get gray => 'Pilka';
@@ -5317,7 +5317,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get mediaSources => 'Medijos šaltiniai';
 
   @override
-  String get behavior => 'Elgesys';
+  String get behavior => 'Elgsena';
 
   @override
   String get seconds => 'sekundžių';
@@ -5641,7 +5641,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get homeRowsPaddingModern => 'Modern Row Padding';
 
   @override
-  String get homeRowsGenresAndStudios => 'Genres and Studios';
+  String get homeRowsGenresAndStudios => 'Žanrai ir studijos';
 
   @override
   String get homeRowsExternalLists => 'Išoriniai sąrašai';
@@ -8204,7 +8204,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get adminDashboardAlerts => 'Perspėjimai';
 
   @override
-  String get adminSessionGoHome => 'Go to home screen';
+  String get adminSessionGoHome => 'Eiti į pagrindinį ekraną';
 
   @override
   String get adminPlayMethodRemux => 'Remuxing';
@@ -9067,7 +9067,7 @@ class AppLocalizationsLt extends AppLocalizations {
       'Rodyti išorinį turinį pasiūlymuose';
 
   @override
-  String get adminLibDateAddedSection => 'Pridėjimo datos veikimas';
+  String get adminLibDateAddedSection => 'Pridėjimo datos elgsena';
 
   @override
   String get adminLibDateAddedLabel => 'Pridėjimo datą imti iš';
@@ -12062,7 +12062,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String kidsHomeGreeting(String name) {
-    return 'Hi, $name!';
+    return 'Labas, $name!';
   }
 
   @override
@@ -13454,7 +13454,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get homeRowOptions => 'Parinktys';
 
   @override
-  String get homeRowShowOnHome => 'Show on Home';
+  String get homeRowShowOnHome => 'Rodyti pagrindiniame ekrane';
 
   @override
   String get homeRowMusicNote =>
@@ -13822,7 +13822,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get notSupportedOnThisDevice => 'Nepalaikomas šiame įrenginyje';
 
   @override
-  String get mediaPlayerBehavior => 'Media Player elgesys';
+  String get mediaPlayerBehavior => 'Media Player elgsena';
 
   @override
   String get playbackEnhancements => 'Atkūrimo patobulinimai';
@@ -14508,7 +14508,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get watchPartyStatusJoining => 'Joining';
 
   @override
-  String get watchPartyHost => 'Host';
+  String get watchPartyHost => 'Šeimininkas';
 
   @override
   String watchPartyWaitingFor(String name) {
@@ -14633,7 +14633,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get watchPartyReactionWow => 'Wow';
 
   @override
-  String get watchPartyReactionSad => 'Sad';
+  String get watchPartyReactionSad => 'Liūdnas';
 
   @override
   String get watchPartyReactionFire => 'Ugnis';
@@ -16370,7 +16370,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get adminBackToSearch => 'Back to Search Criteria';
 
   @override
-  String get grouping => 'Grouping';
+  String get grouping => 'Grupavimas';
 
   @override
   String get groupByType => 'Grupuoti pagal tipą';
@@ -17680,16 +17680,16 @@ class AppLocalizationsLt extends AppLocalizations {
   String get settingsServicesSubtitle => 'Seerr and Achievement Badges';
 
   @override
-  String get settingsSignInSection => 'Sign-in';
+  String get settingsSignInSection => 'Prisijungti';
 
   @override
   String get settingsFamilySection => 'Šeima';
 
   @override
-  String get settingsServersSection => 'Servers';
+  String get settingsServersSection => 'Serveriai';
 
   @override
-  String get settingsLanguageSection => 'Language';
+  String get settingsLanguageSection => 'Kalba';
 
   @override
   String get settingsInputSection => 'Input';
@@ -17735,7 +17735,7 @@ class AppLocalizationsLt extends AppLocalizations {
       'Išsaugotos pasirinktinės pagrindinio ekrano eilutės';
 
   @override
-  String get settingsRewatchSection => 'Rewatch';
+  String get settingsRewatchSection => 'Žiūrėti iš naujo';
 
   @override
   String get favoritesSwitchViewSection => 'Perjungti rodinį';
@@ -17864,7 +17864,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get librarySortFoldersFirst => 'Folders First';
 
   @override
-  String get librarySortLength => 'Length';
+  String get librarySortLength => 'Trukmė';
 
   @override
   String get homeScreenBackdrop => 'Pagrindinio ekrano fonas';
@@ -20336,8 +20336,9 @@ class AppLocalizationsLt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       total,
       locale: localeName,
-      other: 'Pick $current of $totalString matches',
-      one: 'Pick $current of 1 match',
+      other: 'Pasirinkimas $current iš $totalString atitikmenų',
+      few: 'Pasirinkimas $current iš $totalString atitikmenų',
+      one: 'Pasirinkimas $current iš $totalString atitikmens',
     );
     return '$_temp0';
   }
@@ -20358,7 +20359,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get subtitleSyncTitle => 'Sync to audio';
 
   @override
-  String get subtitleSyncAction => 'Sync';
+  String get subtitleSyncAction => 'Sinchronizuoti';
 
   @override
   String get subtitleSyncReset => 'Reset timing';

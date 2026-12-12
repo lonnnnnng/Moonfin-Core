@@ -5057,10 +5057,10 @@ class AppLocalizationsCa extends AppLocalizations {
   String get navbarColor => 'Color de la barra de navegació';
 
   @override
-  String get mediaBarOverlayColor => 'Overlay Color';
+  String get mediaBarOverlayColor => 'Color de la superposició';
 
   @override
-  String get mediaBarOverlayOpacity => 'Overlay Opacity';
+  String get mediaBarOverlayOpacity => 'Opacitat de la superposició';
 
   @override
   String get gray => 'Gris';
@@ -13490,22 +13490,22 @@ class AppLocalizationsCa extends AppLocalizations {
   String get themeLayoutRestore => 'Restaura el meu disseny anterior';
 
   @override
-  String get themeLayoutScreens => 'Details Page Layout';
+  String get themeLayoutScreens => 'Disposició de la pàgina de detalls';
 
   @override
-  String get themeLayoutMediaBar => 'Media Bar Layout';
+  String get themeLayoutMediaBar => 'Disposició de la barra multimèdia';
 
   @override
-  String get themeScreenLayouts => 'Use the Theme\'s Layout';
+  String get themeScreenLayouts => 'Utilitza la disposició del tema';
 
   @override
   String themeMediaBarLayoutSubtitle(String themeName) {
-    return '$themeName lays out the media bar its own way, in place of the mode above';
+    return '$themeName organitza la barra multimèdia a la seva manera, en lloc del mode de dalt';
   }
 
   @override
   String themeScreenLayoutsSubtitle(String themeName) {
-    return '$themeName lays out this page its own way, in place of the style above';
+    return '$themeName organitza aquesta pàgina a la seva manera, en lloc de l\'estil de dalt';
   }
 
   @override
@@ -16902,11 +16902,11 @@ class AppLocalizationsCa extends AppLocalizations {
       'Substitueix totes les miniatures a la pàgina de detalls clàssica per la miniatura de la sèrie';
 
   @override
-  String get minimalistEpisodeDetails => 'Minimalist Episode Details';
+  String get minimalistEpisodeDetails => 'Detalls dels episodis a Minimalista';
 
   @override
   String get minimalistEpisodeDetailsSubtitle =>
-      'Show each episode\'s description, runtime and progress on Minimalist\'s episode cards.';
+      'Mostra la descripció, la durada i el progrés de cada episodi a les targetes d\'episodi de Minimalista.';
 
   @override
   String get hideHomeMediaDescription => 'Amaga la descripció dels mitjans';

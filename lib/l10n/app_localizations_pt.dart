@@ -24809,6 +24809,12 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get navbarColor => 'Cor da barra de navegação';
 
   @override
+  String get mediaBarOverlayColor => 'Cor da sobreposição';
+
+  @override
+  String get mediaBarOverlayOpacity => 'Opacidade da sobreposição';
+
+  @override
   String get gray => 'Cinza';
 
   @override
@@ -40114,6 +40120,12 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get navbarColor => 'Cor da barra de navegação';
+
+  @override
+  String get mediaBarOverlayColor => 'Cor da sobreposição';
+
+  @override
+  String get mediaBarOverlayOpacity => 'Opacidade da sobreposição';
 
   @override
   String get gray => 'Cinza';

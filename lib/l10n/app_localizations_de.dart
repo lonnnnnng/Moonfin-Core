@@ -5100,10 +5100,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get navbarColor => 'Navigationsleisten-Farbe';
 
   @override
-  String get mediaBarOverlayColor => 'Overlay Color';
+  String get mediaBarOverlayColor => 'Überlagerungsfarbe';
 
   @override
-  String get mediaBarOverlayOpacity => 'Overlay Opacity';
+  String get mediaBarOverlayOpacity => 'Deckkraft der Überlagerung';
 
   @override
   String get gray => 'Grau';

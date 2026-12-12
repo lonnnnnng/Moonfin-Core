@@ -101,7 +101,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String timesUpMessageNamed(String name) {
-    return '$name\'s account isn\'t available right now.';
+    return 'Le compte de $name n\'est pas disponible pour le moment.';
   }
 
   @override
@@ -187,21 +187,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get accountActive => 'Actif';
 
   @override
-  String get profilePictureChange => 'Change picture';
+  String get profilePictureChange => 'Changer l\'image de profil';
 
   @override
-  String get profilePictureRemove => 'Remove picture';
+  String get profilePictureRemove => 'Supprimer l\'image de profil';
 
   @override
-  String get profilePictureEditHint => 'Change profile picture';
+  String get profilePictureEditHint => 'Changer l\'image de profil';
 
   @override
   String profilePictureUnsupported(String server) {
-    return 'This image can\'t be used as a profile picture on $server';
+    return 'Cette image ne peut pas être utilisée comme image de profil sur $server';
   }
 
   @override
-  String get profilePictureFailed => 'Couldn\'t update the profile picture';
+  String get profilePictureFailed => 'Impossible de changer l\'image de profil';
 
   @override
   String get addUser => 'Ajouter un utilisateur';
@@ -5058,10 +5058,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navbarColor => 'Couleur de la barre de navigation';
 
   @override
-  String get mediaBarOverlayColor => 'Overlay Color';
+  String get mediaBarOverlayColor => 'Couleur de la superposition';
 
   @override
-  String get mediaBarOverlayOpacity => 'Overlay Opacity';
+  String get mediaBarOverlayOpacity => 'Opacité de la superposition';
 
   @override
   String get gray => 'Gris';

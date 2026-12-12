@@ -24288,6 +24288,9 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   String get navbarColor => 'Navbar Colour';
 
   @override
+  String get mediaBarOverlayColor => 'Overlay Colour';
+
+  @override
   String get gray => 'Gray';
 
   @override

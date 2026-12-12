@@ -5031,10 +5031,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get navbarColor => 'Navigeringsfältets färg';
 
   @override
-  String get mediaBarOverlayColor => 'Overlay Color';
+  String get mediaBarOverlayColor => 'Överläggets färg';
 
   @override
-  String get mediaBarOverlayOpacity => 'Overlay Opacity';
+  String get mediaBarOverlayOpacity => 'Överläggets opacitet';
 
   @override
   String get gray => 'Grå';

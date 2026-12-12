@@ -5052,10 +5052,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get navbarColor => 'Culoarea barei de navigare';
 
   @override
-  String get mediaBarOverlayColor => 'Overlay Color';
+  String get mediaBarOverlayColor => 'Culoarea suprapunerii';
 
   @override
-  String get mediaBarOverlayOpacity => 'Overlay Opacity';
+  String get mediaBarOverlayOpacity => 'Opacitatea suprapunerii';
 
   @override
   String get gray => 'Gri';

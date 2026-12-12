@@ -5027,10 +5027,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get navbarColor => 'Navipalkin Väri';
 
   @override
-  String get mediaBarOverlayColor => 'Overlay Color';
+  String get mediaBarOverlayColor => 'Peittoväri';
 
   @override
-  String get mediaBarOverlayOpacity => 'Overlay Opacity';
+  String get mediaBarOverlayOpacity => 'Peittokuvan läpinäkyvyys';
 
   @override
   String get gray => 'Harmaa';
@@ -13354,22 +13354,22 @@ class AppLocalizationsFi extends AppLocalizations {
   String get themeLayoutRestore => 'Palauta edellinen asettelu';
 
   @override
-  String get themeLayoutScreens => 'Details Page Layout';
+  String get themeLayoutScreens => 'Tietosivun asettelu';
 
   @override
-  String get themeLayoutMediaBar => 'Media Bar Layout';
+  String get themeLayoutMediaBar => 'Mediapalkin Asettelu';
 
   @override
-  String get themeScreenLayouts => 'Use the Theme\'s Layout';
+  String get themeScreenLayouts => 'Käytä teeman asettelua';
 
   @override
   String themeMediaBarLayoutSubtitle(String themeName) {
-    return '$themeName lays out the media bar its own way, in place of the mode above';
+    return '$themeName järjestää mediapalkin omalla tavallaan edellä olevan tilan sijaan';
   }
 
   @override
   String themeScreenLayoutsSubtitle(String themeName) {
-    return '$themeName lays out this page its own way, in place of the style above';
+    return '$themeName muotoilee tämän sivun omalla tavallaan edellä olevan tyylin sijaan';
   }
 
   @override
@@ -16742,11 +16742,11 @@ class AppLocalizationsFi extends AppLocalizations {
       'Korvaa kaikki Classic-tiedotussivun pikkukuvat sarjan pikkukuvalla';
 
   @override
-  String get minimalistEpisodeDetails => 'Minimalist Episode Details';
+  String get minimalistEpisodeDetails => 'Minimalistiset jakson tiedot';
 
   @override
   String get minimalistEpisodeDetailsSubtitle =>
-      'Show each episode\'s description, runtime and progress on Minimalist\'s episode cards.';
+      'Näytä kunkin jakson kuvaus, kesto ja katselun eteneminen Minimalistin jaksokorteissa.';
 
   @override
   String get hideHomeMediaDescription => 'Piilota median kuvaus';

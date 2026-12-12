@@ -5174,10 +5174,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get navbarColor => 'Kolor paska nawigacyjnego';
 
   @override
-  String get mediaBarOverlayColor => 'Overlay Color';
+  String get mediaBarOverlayColor => 'Kolor nakładki';
 
   @override
-  String get mediaBarOverlayOpacity => 'Overlay Opacity';
+  String get mediaBarOverlayOpacity => 'Krycie nakładki';
 
   @override
   String get gray => 'Szary';

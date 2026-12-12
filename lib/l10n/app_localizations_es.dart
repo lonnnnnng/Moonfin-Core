@@ -13371,7 +13371,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get themeLayoutUse => 'Use su diseño';
 
   @override
-  String get themeLayoutKeepMine => 'Keep mine';
+  String get themeLayoutKeepMine => 'Quédate con el mío';
 
   @override
   String get themeLayoutRestore => 'Restaurar mi diseño anterior';
@@ -16764,11 +16764,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Replace all thumbnails on Classic details page with series thumbnail';
 
   @override
-  String get minimalistEpisodeDetails => 'Minimalist Episode Details';
+  String get minimalistEpisodeDetails => 'Detalles del episodio minimalista';
 
   @override
   String get minimalistEpisodeDetailsSubtitle =>
-      'Show each episode\'s description, runtime and progress on Minimalist\'s episode cards.';
+      'Muestra la descripción, la duración y el progreso de cada episodio en tarjetas minimalistas.';
 
   @override
   String get hideHomeMediaDescription => 'Ocultar descripción multimedia';
@@ -20387,7 +20387,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get subtitleSyncReset => 'Reset timing';
 
   @override
-  String get subtitleSyncOriginalTiming => 'Original timing';
+  String get subtitleSyncOriginalTiming => 'Momento original';
 
   @override
   String get subtitleSyncHint =>
@@ -20397,10 +20397,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get subtitleSyncQueued => 'Esperando al servidor';
 
   @override
-  String get subtitleSyncAnalyzing => 'Listening to the audio';
+  String get subtitleSyncAnalyzing => 'Escuchando el audio';
 
   @override
-  String get subtitleSyncMatching => 'Matching the subtitles';
+  String get subtitleSyncMatching => 'Coincidencia de los subtítulos';
 
   @override
   String get subtitleSyncAlreadySynced =>
@@ -33374,6 +33374,12 @@ class AppLocalizationsEsAr extends AppLocalizationsEs {
 
   @override
   String get navbarColor => 'Color de la barra de navegación';
+
+  @override
+  String get mediaBarOverlayColor => 'Color de superposición';
+
+  @override
+  String get mediaBarOverlayOpacity => 'Opacidad de superposición';
 
   @override
   String get gray => 'Gris';
