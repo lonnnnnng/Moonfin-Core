@@ -5909,7 +5909,6 @@ class HomeRowListState extends State<HomeRowList>
         RetroArtworkShape.cellFor(gameItemBoxartAspect(item)),
     ];
     final gamesApi = GetIt.instance<MediaServerClient>().gamesApi;
-    final edgeGlow = AppColorScheme.edgeGlow;
     final showDescription = _showsGameDescription(row);
 
     void open(AggregatedItem item) => context.push(
@@ -5956,7 +5955,6 @@ class HomeRowListState extends State<HomeRowList>
         focusColor: focusColor,
         cardFocusExpansion: cardExpansion,
         focusGrowsDown: true,
-        suppressFocusGlow: edgeGlow,
         onTap: () => open(item),
       ),
     );
@@ -6222,7 +6220,6 @@ class HomeRowListState extends State<HomeRowList>
     required bool useSeriesThumbs,
     required AppLocalizations l10n,
   }) {
-    final suppressFocusGlow = ThemeRegistry.active.borders.focusGlow.isNotEmpty;
     final hideWatchProgress = prefs.get(UserPreferences.hideHomeWatchProgress);
     final hideUnwatchedCount = prefs.get(UserPreferences.hideHomeUnwatchedCount);
     final showMediaTypeBadges = showsMediaTypeBadges(
@@ -6492,7 +6489,6 @@ class HomeRowListState extends State<HomeRowList>
               isRowsV2: isRowsV2,
               focusColor: focusColor,
               cardExpansion: cardExpansion && !look.modernSpacing,
-              suppressFocusGlow: suppressFocusGlow,
             );
           }
           final requestScale = artworkDevicePixelRatio(
@@ -6810,7 +6806,6 @@ class HomeRowListState extends State<HomeRowList>
                     cardFocusExpansion: _modernSpacing(row) ? false : cardExpansion && !showPreviewVideo,
                     externalIsFocused: v2Highlighted,
                     suppressImageFocusBorder: showPreviewVideo,
-                    suppressFocusGlow: suppressFocusGlow,
                     onHoverStart: () {
                       unawaited(
                         _revealAndScrollToPinnedInfo(fromMouseHover: true),
@@ -7371,7 +7366,6 @@ class HomeRowListState extends State<HomeRowList>
     required bool isRowsV2,
     required Color focusColor,
     required bool cardExpansion,
-    required bool suppressFocusGlow,
   }) {
     return MediaCard(
       title: l10n.seeAll,
@@ -7383,7 +7377,6 @@ class HomeRowListState extends State<HomeRowList>
       focusColor: focusColor,
       cardFocusExpansion: cardExpansion,
       externalIsFocused: isFocused,
-      suppressFocusGlow: suppressFocusGlow,
       imageOverlays: [
         // MediaCard centers the title as placeholder text, so the icon sits
         // a fixed distance above the middle to stay clear of it on short cards.

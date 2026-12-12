@@ -2428,6 +2428,7 @@ class PluginSyncService extends ChangeNotifier {
     'bookLibraryStyle',
     'calendarStyle',
     'mediaBarMode',
+    'mediaBarRowPeek',
     'homeBackdropStyle',
     'detailsBackdropEnabled',
     'detailsScreenBlur',

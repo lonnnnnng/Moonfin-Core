@@ -3499,7 +3499,6 @@ class _ModernDetailContentState extends State<ModernDetailContent> {
         Color(widget.prefs.get(UserPreferences.focusColor).colorValue);
     final titleColor =
         AppColorScheme.accentTitles ? AppColorScheme.accent : null;
-    final edgeGlow = AppColorScheme.edgeGlow;
     final watchedBehavior =
         widget.prefs.get(UserPreferences.watchedIndicatorBehavior);
 
@@ -3567,7 +3566,6 @@ class _ModernDetailContentState extends State<ModernDetailContent> {
                 focusNode: i == 0 ? (focusNode ?? _gridFirstFocusNode) : null,
                 focusColor: focusColor,
                 cardFocusExpansion: detailCardFocusExpansion,
-                suppressFocusGlow: edgeGlow,
                 imageUrl: _imageUrl(entry),
                 width: double.infinity,
                 aspectRatio: cardRatio,
@@ -3641,7 +3639,6 @@ class _ModernDetailContentState extends State<ModernDetailContent> {
         Color(widget.prefs.get(UserPreferences.focusColor).colorValue);
     final titleColor =
         AppColorScheme.accentTitles ? AppColorScheme.accent : null;
-    final edgeGlow = AppColorScheme.edgeGlow;
     final watchedBehavior =
         widget.prefs.get(UserPreferences.watchedIndicatorBehavior);
 
@@ -3682,7 +3679,6 @@ class _ModernDetailContentState extends State<ModernDetailContent> {
                       focusNode: i == 0 ? firstFocusNode : null,
                       focusColor: focusColor,
                       cardFocusExpansion: detailCardFocusExpansion,
-                      suppressFocusGlow: edgeGlow,
                       watchedBehavior: isSeerrItem
                           ? WatchedIndicatorBehavior.never
                           : watchedBehavior,

@@ -52,7 +52,7 @@ const TOUCHES=[
 const KEY_LABELS={
   navbarPosition:'Navigation',topNavbarStyle:'Top bar',sidebarStyle:'Sidebar',bottomNavbarStyle:'Bottom bar',
   detailScreenStyle:'Details style',homeRowsStyle:'Home rows',libraryStyle:'Library style',musicLibraryStyle:'Music library',
-  bookLibraryStyle:'Book library',calendarStyle:'Calendar',mediaBarMode:'Media bar',homeBackdropStyle:'Home backdrop',
+  bookLibraryStyle:'Book library',calendarStyle:'Calendar',mediaBarMode:'Media bar',mediaBarRowPeek:'Peek home rows',homeBackdropStyle:'Home backdrop',
   detailsBackdropEnabled:'Details backdrop',detailsScreenBlur:'Details blur',browsingBlur:'Browsing blur',
   detailExpandedTabs:'Expanded tabs',posterSize:'Poster size',detailsBackdropSize:'Backdrop size',homeRowInfoOverlay:'Info overlay',
   keyboardStyle:'Keyboard',trickplayMode:'Trickplay',playerTransportPosition:'Play buttons',epgMobileView:'Guide view',

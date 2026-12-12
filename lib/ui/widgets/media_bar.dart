@@ -667,6 +667,7 @@ class _MediaBarState extends State<MediaBar>
     };
 
     final isBookshelf = _isBookshelfMode();
+    final image = mediaBarArtImage(widget.prefs);
 
     final windowStart = (centerIndex - 2).clamp(0, items.length);
     final windowEnd = (centerIndex + 11).clamp(0, items.length);
@@ -693,12 +694,10 @@ class _MediaBarState extends State<MediaBar>
               );
             }
           } else {
-            if (item.backdropUrl != null) {
+            final art = item.artUrl(image: image);
+            if (art != null) {
               await precacheImage(
-                ArtworkDecode.provider(
-                  item.backdropUrl!,
-                  width: backdropCacheW,
-                ),
+                ArtworkDecode.provider(art, width: backdropCacheW),
                 context,
               );
               if (!mounted) return;
@@ -876,6 +875,7 @@ class _MediaBarState extends State<MediaBar>
     final logoCacheW = MediaBar.logoDecodeWidth(context);
 
     final isBookshelf = _isBookshelfMode();
+    final image = mediaBarArtImage(widget.prefs);
 
     // Prefetch close items (next 2 slides and previous 2 slides)
     final indicesToPrefetch = [
@@ -896,9 +896,10 @@ class _MediaBarState extends State<MediaBar>
             );
           }
         } else {
-          if (item.backdropUrl != null) {
+          final art = item.artUrl(image: image);
+          if (art != null) {
             precacheImage(
-              ArtworkDecode.provider(item.backdropUrl!, width: backdropCacheW),
+              ArtworkDecode.provider(art, width: backdropCacheW),
               context,
             );
           }
@@ -2141,17 +2142,21 @@ class _MediaBarState extends State<MediaBar>
     );
 
     Widget backdrop({required bool whole}) {
+      final position = layoutPositionOf(placed['backdrop']);
+      final layer = _BackdropLayer(
+        items: items,
+        currentIndex: _currentIndex,
+        image: placed['backdrop']?.options['image'],
+        alignment:
+            position?.resolve(Directionality.of(context)) ?? Alignment.center,
+      );
       final art = Stack(
         fit: StackFit.expand,
         children: [
           AnimatedOpacity(
             opacity: _trailerVideoShown ? 0 : 1,
             duration: const Duration(milliseconds: 250),
-            child: whole
-                ? _fadeBackdropBottom(
-                    _BackdropLayer(items: items, currentIndex: _currentIndex),
-                  )
-                : _BackdropLayer(items: items, currentIndex: _currentIndex),
+            child: whole ? _fadeBackdropBottom(layer) : layer,
           ),
           AnimatedOpacity(
             opacity: _isTrailerPlaying ? 0 : 1,
@@ -2853,7 +2858,9 @@ class _MediaBarState extends State<MediaBar>
             return;
           }
 
-          final backdropUrl = items[clampedIndex].backdropUrl;
+          final backdropUrl = items[clampedIndex].artUrl(
+            image: mediaBarArtImage(widget.prefs),
+          );
 
           if (backdropUrl == null || backdropUrl.isEmpty) {
             return;
@@ -3204,11 +3211,15 @@ class _BackdropLayer extends StatelessWidget {
   /// Wraps each slide's image, for an entrance of its own.
   final Widget Function(Widget image)? decorate;
 
+  /// Shows each title's thumb or banner in place of its backdrop.
+  final String? image;
+
   const _BackdropLayer({
     required this.items,
     required this.currentIndex,
     this.zoomDuration,
     this.alignment = Alignment.center,
+    this.image,
     this.crossfade = const Duration(milliseconds: 600),
     this.decorate,
   });
@@ -3216,7 +3227,7 @@ class _BackdropLayer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final url = (currentIndex >= 0 && currentIndex < items.length)
-        ? items[currentIndex].backdropUrl
+        ? items[currentIndex].artUrl(image: image)
         : null;
     return RepaintBoundary(
       child: FullscreenBackdropSwitcher(

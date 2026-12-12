@@ -40,6 +40,8 @@ class MediaBarRepository {
       'Overview,ProviderIds,PremiereDate,DateCreated,DateLastMediaAdded,'
       'Taglines,ChildCount';
 
+  static const _imageTypes = 'Backdrop,Logo,Banner,Thumb';
+
   // A series reached through its episodes or seasons carries their newest
   // dates under these keys, so the sort order uses them over its own.
   static const _effectivePremiereDateKey = '_moonfinEffectivePremiereDate';
@@ -441,8 +443,9 @@ class MediaBarRepository {
   /// rating, an unrated title stays off the bar too, as an outside one does.
   bool Function(Map<String, dynamic>) _usableFor(Set<String> excludedGenres) {
     final filter = activeParentalFilter;
+    final thumbs = activeMediaBarLayout(_prefs) != null;
     return (item) =>
-        _hasBackdrop(item) &&
+        _hasArt(item, thumbs: thumbs) &&
         !_isBoxSet(item) &&
         !_hasExcludedGenre(item, excludedGenres) &&
         !filter.isBlockedOrUnrated(item['OfficialRating']?.toString());
@@ -571,7 +574,7 @@ class MediaBarRepository {
             limit: _poolSize,
             fields: _fields,
             enableTotalRecordCount: false,
-            enableImageTypes: 'Backdrop,Logo,Banner',
+            enableImageTypes: _imageTypes,
           )
           .timeout(const Duration(seconds: 15));
 
@@ -626,7 +629,7 @@ class MediaBarRepository {
             recursive: true,
             limit: limit,
             fields: _fields,
-            enableImageTypes: 'Backdrop,Logo,Banner',
+            enableImageTypes: _imageTypes,
             hideWatched: hideWatched,
           )
           .timeout(const Duration(seconds: 15));
@@ -706,7 +709,7 @@ class MediaBarRepository {
                   recursive: true,
                   limit: _poolSize,
                   fields: _fields,
-                  enableImageTypes: 'Backdrop,Logo,Banner',
+                  enableImageTypes: _imageTypes,
                   hideWatched: hideWatched,
                 )
                 .timeout(const Duration(seconds: 15))
@@ -718,7 +721,7 @@ class MediaBarRepository {
                   parentId: parentId,
                   limit: _poolSize,
                   fields: _fields,
-                  enableImageTypes: 'Backdrop,Logo,Banner',
+                  enableImageTypes: _imageTypes,
                 )
                 .timeout(const Duration(seconds: 15));
 
@@ -847,7 +850,7 @@ class MediaBarRepository {
           ids: ids,
           fields: _fields,
           enableTotalRecordCount: false,
-          enableImageTypes: 'Backdrop,Logo,Banner',
+          enableImageTypes: _imageTypes,
         )
         .timeout(const Duration(seconds: 15));
     final aired = _latestChildDates(children, const ['PremiereDate']);
@@ -923,7 +926,7 @@ class MediaBarRepository {
             limit: _poolSize,
             fields: _fields,
             enableTotalRecordCount: false,
-            enableImageTypes: 'Backdrop,Logo,Banner',
+            enableImageTypes: _imageTypes,
           )
           .timeout(const Duration(seconds: 15));
       return (response['Items'] as List? ?? []).cast<Map<String, dynamic>>();
@@ -1130,7 +1133,7 @@ class MediaBarRepository {
             limit: reducedLimit,
             fields: _fields,
             enableTotalRecordCount: false,
-            enableImageTypes: 'Backdrop,Logo,Banner',
+            enableImageTypes: _imageTypes,
           )
           .timeout(const Duration(seconds: 15));
       final rawItems = fallbackResponse['Items'] as List? ?? [];
@@ -1304,9 +1307,12 @@ class MediaBarRepository {
     return 'https://image.tmdb.org/t/p/w$width$path';
   }
 
-  bool _hasBackdrop(Map<String, dynamic> item) {
+  /// A theme's bar falls back to the thumb, so with [thumbs] a title with
+  /// only a thumb can go on it.
+  bool _hasArt(Map<String, dynamic> item, {required bool thumbs}) {
     final tags = item['BackdropImageTags'] as List?;
-    return tags != null && tags.isNotEmpty;
+    if (tags != null && tags.isNotEmpty) return true;
+    return thumbs && (item['ImageTags'] as Map?)?['Thumb'] != null;
   }
 
   bool _isBoxSet(Map<String, dynamic> item) {
@@ -1372,6 +1378,15 @@ class MediaBarRepository {
           )
         : null;
 
+    final thumbTag = (data['ImageTags'] as Map?)?['Thumb'] as String?;
+    final thumbUrl = thumbTag != null
+        ? _client.imageApi.getThumbImageUrl(
+            itemId,
+            tag: thumbTag,
+            maxWidth: _backdropWidth,
+          )
+        : null;
+
     final bannerTag = (data['ImageTags'] as Map?)?['Banner'] as String?;
     final bannerUrl = bannerTag != null
         ? _client.imageApi.getBannerImageUrl(
@@ -1401,6 +1416,7 @@ class MediaBarRepository {
       title: data['Name'] as String? ?? '',
       overview: data['Overview'] as String?,
       backdropUrl: backdropUrl,
+      thumbUrl: thumbUrl,
       bannerUrl: bannerUrl,
       logoUrl: logoUrl,
       posterUrl: posterUrl,

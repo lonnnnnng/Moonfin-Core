@@ -30,7 +30,11 @@ const mediaBarLayoutBlocks = LayoutBlockCatalog(
   appendOrder: [],
   root: LayoutContainerType.overlay,
   options: {
-    'backdrop': {'scrim': layoutScrims},
+    'backdrop': {
+      'scrim': layoutScrims,
+      'image': {'backdrop', 'thumb', 'banner'},
+      'position': layoutPositions,
+    },
     'dots': {
       'style': {'dots', 'bars'},
     },
@@ -49,6 +53,11 @@ LayoutContainer? activeMediaBarLayout(UserPreferences prefs) =>
     UserPreferences.isMediaBarModeEnabled(prefs.effectiveMediaBarMode)
     ? mediaBarScreen.activeFor(prefs)
     : null;
+
+/// The art the bar's tree asks for in place of each title's backdrop, thumb
+/// or banner, or null for the backdrop.
+String? mediaBarArtImage(UserPreferences prefs) =>
+    activeMediaBarLayout(prefs)?.block('backdrop')?.options['image'];
 
 /// The Media Bar Mode the bar is drawn as. A theme's tree is built on the
 /// Moonfin slideshow, so whatever sizes, times or peeks the bar treats it as

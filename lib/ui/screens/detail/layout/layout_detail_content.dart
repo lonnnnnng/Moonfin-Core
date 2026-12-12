@@ -256,6 +256,7 @@ abstract class LayoutPageState<T extends LayoutDetailContent>
       widget.backdropUrl,
       landscape: landscape,
       scrim: layoutScrimOf(widget.root.block('backdrop'), LayoutScrim.flat),
+      alignment: layoutPositionOf(widget.root.block('backdrop')),
     ),
   );
 }

@@ -144,10 +144,6 @@ class MediaCard extends StatefulWidget {
   final bool? externalIsFocused;
   final bool autofocus;
   final bool suppressImageFocusBorder;
-
-  /// Leaves out the theme's focus glow, unless the theme's card focus effect
-  /// asks for it.
-  final bool suppressFocusGlow;
   final Color? titleColor;
   final Color? subtitleColor;
   final bool isGenreFallback;
@@ -235,7 +231,6 @@ class MediaCard extends StatefulWidget {
     this.externalIsFocused,
     this.autofocus = false,
     this.suppressImageFocusBorder = false,
-    this.suppressFocusGlow = false,
     this.titleColor,
     this.subtitleColor,
     this.imageOverlays = const [],
@@ -518,7 +513,6 @@ class _MediaCardState extends State<MediaCard> with FocusStateMixin {
                       hovered: hovered,
                       focusColor: widget.focusColor,
                       suppressFocusBorder: widget.suppressImageFocusBorder,
-                      suppressFocusGlow: widget.suppressFocusGlow,
                       isCircular: widget.itemType == 'Person',
                       itemType: widget.itemType,
                       seerrMediaType: widget.seerrMediaType,
@@ -802,7 +796,6 @@ class _CardImage extends StatelessWidget {
   final bool hovered;
   final Color? focusColor;
   final bool suppressFocusBorder;
-  final bool suppressFocusGlow;
   final bool isCircular;
   final String? itemType;
   final String? seerrMediaType;
@@ -831,7 +824,6 @@ class _CardImage extends StatelessWidget {
     this.hovered = false,
     this.focusColor,
     this.suppressFocusBorder = false,
-    this.suppressFocusGlow = false,
     this.isCircular = false,
     this.itemType,
     this.seerrMediaType,
@@ -866,7 +858,7 @@ class _CardImage extends StatelessWidget {
     final showGlow =
         showBorder &&
         borders.focusGlow.isNotEmpty &&
-        (!suppressFocusGlow || AppColorScheme.cardFocusGlow);
+        AppColorScheme.cardFocusGlow;
     final seerrStyle = SeerrMediaStatus.hasDot(seerrStatus)
         ? seerrBadgeStyle()
         : null;

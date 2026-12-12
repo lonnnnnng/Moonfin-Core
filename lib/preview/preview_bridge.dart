@@ -117,6 +117,7 @@ Map<String, PreviewOption> previewOptionsFor(String profile) {
       values: ['moonfin', 'makd', 'bookshelf', 'gallery', 'banner', 'aya', 'off'],
       scenes: ['home'],
     ),
+    'mediaBarRowPeek': const PreviewOption.toggle(scenes: ['home']),
     'homeBackdropStyle': const PreviewOption(
       values: ['off', 'fullScreen', 'corner', 'top'],
       scenes: ['home'],

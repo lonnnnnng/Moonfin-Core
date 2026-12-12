@@ -378,7 +378,7 @@ body[data-mode="arrange"] .board-bar{display:flex}
 .ar-well input{width:40px;height:40px;padding:0;border:1px solid rgba(255,255,255,.25);border-radius:8px;background:none;cursor:pointer}
 .stepper output{min-width:24px;text-align:center;font-variant-numeric:tabular-nums}
 .inline output{font-size:13px;color:var(--e-sub)}
-.inline input[type=range]{flex:1 1 auto;min-width:80px;accent-color:var(--e-acc)}
+.inline input[type=range]{flex:1 1 100%;min-width:80px;accent-color:var(--e-acc)}
 
 /* Outlines over the live app */
 .pv-outlines{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}

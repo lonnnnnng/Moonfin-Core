@@ -122,6 +122,7 @@ const LAYOUT_KEYS={
   bookLibraryStyle:['classic','readingRoom','bookstore'],
   calendarStyle:['agenda','countdown'],
   mediaBarMode:['moonfin','makd','bookshelf','gallery','banner','aya','off'],
+  mediaBarRowPeek:[true,false],
   homeBackdropStyle:['off','fullScreen','corner','top'],
   detailsBackdropEnabled:[true,false],
   detailsScreenBlur:BLUR_VALUES,
@@ -130,6 +131,7 @@ const LAYOUT_KEYS={
   posterSize:['small','medium','large','extraLarge'],
 };
 const LAYOUT_NOTES={
+  mediaBarRowPeek:'Only TVs and computers peek.',
   bottomNavbarStyle:'Only Moonfin on phones draws this. TV apps skip it.',
   bookLibraryStyle:'Roku has one book layout and skips this.',
 };
@@ -138,34 +140,34 @@ const LAYOUT_NOTES={
 const DETAILS_FOCUSABLE=['overview','actions','tracks','facts','episodes','collection','cast','extras','chapters','collections','similar','reviews','seerrFacts','seerrTags','streaming','seerrCollection','seerrRows'];
 const PERSON_FOCUSABLE=['overview','actions','filmography','appearances','crew'];
 const TREE_SCRIMS=['flat','bottom','start','none'];
+const TREE_ALIGNS=['topStart','top','topEnd','start','center','end','bottomStart','bottom','bottomEnd'];
 const SCREEN_BLOCKS={
   details:{
     ids:['backdrop','poster','title','info',...DETAILS_FOCUSABLE],
     focusable:DETAILS_FOCUSABLE,
     required:['actions'],
     root:'column',
-    options:{backdrop:{scrim:TREE_SCRIMS}},
+    options:{backdrop:{scrim:TREE_SCRIMS,position:TREE_ALIGNS}},
   },
   person:{
     ids:['backdrop','poster','title','info',...PERSON_FOCUSABLE],
     focusable:PERSON_FOCUSABLE,
     required:[],
     root:'column',
-    options:{backdrop:{scrim:TREE_SCRIMS}},
+    options:{backdrop:{scrim:TREE_SCRIMS,position:TREE_ALIGNS}},
   },
   mediaBar:{
     ids:['backdrop','logo','release','info','ratings','overview','buttons','dots','arrows'],
     focusable:[],
     required:['logo'],
     root:'overlay',
-    options:{backdrop:{scrim:TREE_SCRIMS},dots:{style:['dots','bars']},arrows:{style:['edges','pair']}},
+    options:{backdrop:{scrim:TREE_SCRIMS,image:['backdrop','thumb','banner'],position:TREE_ALIGNS},dots:{style:['dots','bars']},arrows:{style:['edges','pair']}},
   },
 };
 // The limits on a tree, the same as screen_layout.dart's.
 const TREE_LIMITS={depth:6,children:24,nodes:64};
 const TREE_CONTAINERS=['column','row','grid','rail','overlay'];
 const TREE_GAPS=['none','small','medium','large'];
-const TREE_ALIGNS=['topStart','top','topEnd','start','center','end','bottomStart','bottom','bottomEnd'];
 const TREE_ONLY=[['columns','grid'],['itemWidth','rail'],['height','overlay']];
 const TREE_SURFACES=['none','card'];
 const CONTRAST_PAIRS=[

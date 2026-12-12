@@ -1535,7 +1535,6 @@ class _Row extends StatelessWidget {
       cardFocusExpansion:
           frame.cardExpansion && !frame.rowLook(row).modernSpacing,
       externalIsFocused: isFocused,
-      suppressFocusGlow: ThemeRegistry.active.borders.focusGlow.isNotEmpty,
     );
     // A focused title too long for its card scrolls on Home. Here it would
     // scroll for as long as the setting has focus, redrawing the preview

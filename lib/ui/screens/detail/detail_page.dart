@@ -268,6 +268,7 @@ mixin DetailPage<T extends StatefulWidget> on State<T> {
     ValueListenable<String?> backdropUrl, {
     required bool landscape,
     LayoutScrim scrim = LayoutScrim.flat,
+    AlignmentGeometry? alignment,
   }) {
     final own = ownBackdropUrl(item);
     // The page sits on the picture rather than beside it, so the darkening
@@ -286,7 +287,9 @@ mixin DetailPage<T extends StatefulWidget> on State<T> {
               DetailBackdropImage(
                 url: url,
                 prefs: pagePrefs,
-                alignment: landscape ? Alignment.center : Alignment.topCenter,
+                alignment:
+                    alignment?.resolve(Directionality.of(context)) ??
+                    (landscape ? Alignment.center : Alignment.topCenter),
                 blur: true,
               ),
               scrimLayer(scrim, AppColorScheme.scrim.withValues(alpha: alpha)),

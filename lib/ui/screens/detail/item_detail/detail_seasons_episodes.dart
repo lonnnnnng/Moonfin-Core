@@ -112,7 +112,6 @@ class DetailSeasonsRow extends StatelessWidget {
     final accentTitles = AppColorScheme.accentTitles;
     final watchedBehavior = prefs.get(UserPreferences.watchedIndicatorBehavior);
     final focusColor = Color(prefs.get(UserPreferences.focusColor).colorValue);
-    final edgeGlow = AppColorScheme.edgeGlow;
     final isMobile = _isCompact(context);
     final desktopScale = _desktopUiScale(prefs: prefs);
     final cardWidth = isMobile ? 120.0 : 150.0 * desktopScale;
@@ -196,7 +195,6 @@ class DetailSeasonsRow extends StatelessWidget {
             ],
             focusColor: focusColor,
             cardFocusExpansion: detailCardFocusExpansion,
-            suppressFocusGlow: edgeGlow,
             isPlayed: season.isPlayed,
             unplayedCount: season.unplayedItemCount,
             watchedBehavior: watchedBehavior,
